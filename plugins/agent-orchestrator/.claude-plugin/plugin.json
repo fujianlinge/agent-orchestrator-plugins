@@ -1,0 +1,24 @@
+{
+  "name": "agent-orchestrator",
+  "displayName": "Agent Orchestrator & Notifications",
+  "version": "2.2.0",
+  "description": "Project-agnostic Claude Code orchestration, opt-in subagent context governance, reversible project-safe permissions, staged delivery, evidence-based verification, and per-project email and DingTalk completion notifications.",
+  "author": {
+    "name": "Local User"
+  },
+  "license": "MIT",
+  "keywords": [
+    "subagents",
+    "orchestration",
+    "grill-me",
+    "grill-superpowers",
+    "requirements",
+    "verification",
+    "notifications",
+    "email",
+    "dingtalk",
+    "context-guard",
+    "worktrees",
+    "permissions"
+  ]
+}

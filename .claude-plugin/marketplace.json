@@ -1,0 +1,14 @@
+{
+  "name": "agent-orchestrator-local",
+  "description": "Local offline catalog with project-agnostic orchestration, opt-in context governance, and per-project completion notifications.",
+  "owner": {
+    "name": "Local User"
+  },
+  "plugins": [
+    {
+      "name": "agent-orchestrator",
+      "source": "./plugins/agent-orchestrator",
+      "description": "Reusable orchestration, opt-in subagent context governance, reversible project-safe permissions, independent verification, and email and DingTalk notifications."
+    }
+  ]
+}
