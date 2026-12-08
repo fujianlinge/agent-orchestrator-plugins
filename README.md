@@ -18,17 +18,40 @@ subagents are unavailable.
 
 ## Install from Git
 
-Run this command in the Claude Code conversation window:
+For a new installation, open a system terminal (PowerShell, macOS Terminal,
+or the VS Code integrated terminal) and run these commands in order:
 
-```text
-/plugin install agent-orchestrator --marketplace fujianlinge/agent-orchestrator-plugins
+```powershell
+claude plugin marketplace add fujianlinge/agent-orchestrator-plugins
+claude plugin install agent-orchestrator@agent-orchestrator-local --scope user
+claude plugin list
 ```
 
-From a system terminal, install it for the current user with:
+These are terminal commands, not chat messages. Restart Claude Code or its
+VS Code extension after installation.
+
+If the chat says "/plugin isn't available in this environment", use the terminal
+commands above. That message means the current chat surface does not expose the
+plugin command; it is not a repository download failure. This bundle is a
+Claude Code plugin, not a universal plugin for ordinary web chat or Codex.
+
+In an interactive Claude Code terminal session that supports /plugin, the
+equivalent chat commands are:
+
+```text
+/plugin marketplace add fujianlinge/agent-orchestrator-plugins
+/plugin install agent-orchestrator@agent-orchestrator-local
+```
+
+Recent CLI versions also support this one-step terminal form:
 
 ```powershell
 claude plugin install agent-orchestrator --marketplace fujianlinge/agent-orchestrator-plugins --scope user
 ```
+
+If the shell cannot find `claude`, install Claude Code first and reopen the
+terminal. See the [official installation guide](https://code.claude.com/docs/en/setup)
+and [plugin installation documentation](https://code.claude.com/docs/en/discover-plugins).
 
 Mail and DingTalk credentials are intentionally not included. After
 installation, run the corresponding plugin skill to configure each channel

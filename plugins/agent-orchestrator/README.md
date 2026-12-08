@@ -112,6 +112,18 @@ claude --plugin-dir .\agent-orchestrator-local-marketplace\plugins\agent-orchest
 
 ## 正式安装（验证后）
 
+从 GitHub 全新安装时，在 **PowerShell 或 VS Code 底部终端**依次执行：
+
+```powershell
+claude plugin marketplace add fujianlinge/agent-orchestrator-plugins
+claude plugin install agent-orchestrator@agent-orchestrator-local --scope user
+claude plugin list
+```
+
+如果对话窗口提示 `/plugin isn't available in this environment`，请使用上面的终端命令；该提示说明当前聊天入口不提供插件命令，还没有进入仓库下载流程。这个包是 Claude Code 插件，不能把其安装命令直接用于普通网页聊天或 Codex。若终端也找不到 `claude`，需先安装 Claude Code 并重新打开终端。
+
+以下为已经下载本地 Marketplace 时的安装方式：
+
 ```powershell
 claude plugin marketplace add .\agent-orchestrator-local-marketplace
 claude plugin install agent-orchestrator@agent-orchestrator-local --scope user
