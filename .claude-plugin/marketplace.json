@@ -8,7 +8,7 @@
     {
       "name": "agent-orchestrator",
       "source": "./plugins/agent-orchestrator",
-      "description": "Reusable orchestration, opt-in subagent context governance, reversible project-safe permissions, independent verification, and email and DingTalk notifications."
+      "description": "Reusable orchestration, Gemini frontend design, deep research, opt-in context governance, project-safe permissions, independent verification, and email and DingTalk notifications."
     }
   ]
 }

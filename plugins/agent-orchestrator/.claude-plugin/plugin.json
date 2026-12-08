@@ -1,8 +1,8 @@
 {
   "name": "agent-orchestrator",
   "displayName": "Agent Orchestrator & Notifications",
-  "version": "2.2.0",
-  "description": "Project-agnostic Claude Code orchestration, opt-in subagent context governance, reversible project-safe permissions, staged delivery, evidence-based verification, and per-project email and DingTalk completion notifications.",
+  "version": "2.3.0",
+  "description": "Project-agnostic Claude Code orchestration, Gemini frontend design, deep research, opt-in subagent context governance, reversible project-safe permissions, evidence-based verification, and email and DingTalk notifications.",
   "author": {
     "name": "Local User"
   },
@@ -19,6 +19,8 @@
     "dingtalk",
     "context-guard",
     "worktrees",
-    "permissions"
+    "permissions",
+    "frontend-design",
+    "deep-research"
   ]
 }

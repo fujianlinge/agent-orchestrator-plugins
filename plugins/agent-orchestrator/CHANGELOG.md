@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 — 2026-12-08
+
+- Add the supplied gemini-frontend-design and deep-research skills unchanged,
+  preserving their metadata and Apache-2.0 license.
+- Include third-party notices and a copy of Apache License 2.0.
+- Expand package checks and documentation to cover all 11 skills; retain the
+  existing four agents, notification channels, governance and permission tools.
+
 ## 2.2.0 — 2026-10-13
 
 - Add a manual-only `project-safe-permissions` Skill with preview, explicit local confirmation, per-project backup, precise disable, and full backup restore.

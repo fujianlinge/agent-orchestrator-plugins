@@ -19,6 +19,8 @@ REQUIRED_SKILLS = {
     "project-dingtalk-notify",
     "subagent-context-guard",
     "project-safe-permissions",
+    "gemini-frontend-design",
+    "deep-research",
 }
 MANUAL_SKILLS = {
     "design-agents",
@@ -57,7 +59,7 @@ def frontmatter(path: Path) -> tuple[dict[str, str], str]:
 
 manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
 require(manifest.get("name") == "agent-orchestrator", "Wrong plugin name")
-require(manifest.get("version") == "2.2.0", "Wrong plugin version")
+require(manifest.get("version") == "2.3.0", "Wrong plugin version")
 
 skill_inventory = {path.name for path in (ROOT / "skills").iterdir() if path.is_dir()}
 agent_inventory = {path.stem for path in (ROOT / "agents").glob("*.md")}
@@ -80,6 +82,10 @@ for name in REQUIRED_AGENTS:
     for forbidden in ("permissionMode", "hooks", "mcpServers"):
         require(forbidden not in metadata, f"Unsupported plugin-agent field {forbidden}: {name}")
     require(bool(body.strip()), f"Empty agent body: {name}")
+
+for name in ("gemini-frontend-design", "deep-research"):
+    metadata, _ = frontmatter(ROOT / "skills" / name / "SKILL.md")
+    require(metadata.get("license") == "Apache-2.0", f"Third-party license missing: {name}")
 
 audit_text = (ROOT / "skills" / "audit" / "SKILL.md").read_text(encoding="utf-8")
 require(all(token in audit_text for token in ("grill-superpowers", "G6", "不得提前触发")), "Audit stage guard missing")
@@ -145,6 +151,8 @@ for required in (
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
+    "licenses/Apache-2.0.txt",
+    "THIRD_PARTY_NOTICES.md",
     "tests/scenarios.md",
     "skills/project-mail-notify/scripts/prepare-visible.ps1",
     "skills/project-dingtalk-notify/scripts/manage-visible.ps1",
@@ -176,4 +184,4 @@ for path in ROOT.rglob("*"):
         require(project_marker not in text, f"Project-specific term packaged: {path}")
         require(page_marker not in text, f"Project-specific scope term packaged: {path}")
 
-print("PASS: v2.2.0, 9 skills, 4 agents, 2 notification channels, 1 governance module, 1 permission module, hooks, docs, and package hygiene")
+print("PASS: v2.3.0, 11 skills, 4 agents, 2 notification channels, 1 governance module, 1 permission module, hooks, docs, licenses, and package hygiene")

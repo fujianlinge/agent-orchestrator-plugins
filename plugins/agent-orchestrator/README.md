@@ -1,8 +1,8 @@
-# Agent Orchestrator v2.2.0｜Claude Code Plugin
+# Agent Orchestrator v2.3.0｜Claude Code Plugin
 
-一个面向 Windows 10/11 的本地 Claude Code 插件：**九个 Skill、四个 Agent、两条完成通知通道、一个子代理上下文保护模块和一个项目安全权限模块**。任务编排能力保持通用；邮件、钉钉通知、Context Guard 与安全权限均逐项目启用。
+一个面向 Windows 10/11 的 Claude Code 插件：**十一个 Skill、四个 Agent、两条完成通知通道、一个子代理上下文保护模块和一个项目安全权限模块**。任务编排能力保持通用；邮件、钉钉通知、Context Guard 与安全权限均逐项目启用。
 
-> 本包是待本机验证的 Marketplace ZIP 内容。安装后不会自动启用任何项目，也不会写入 `~/.claude/settings.json`；通知必须逐项目测试并由使用者确认收到后才启用，Context Guard 也必须逐项目手动启用。
+> 本包可通过 Git Marketplace 安装。安装后不会自动启用任何项目，也不会写入 `~/.claude/settings.json`；通知必须逐项目测试并由使用者确认收到后才启用，Context Guard 也必须逐项目手动启用。
 
 ## 组件和调用方式
 
@@ -10,6 +10,8 @@
 |---|---|---|
 | Skill | `orchestrate` | 可按任务描述匹配；先判断 0/1/少量 Agent，简单任务默认 0 Agent |
 | Skill | `audit` | 可按审查/验收请求匹配；若正在使用 `grill-superpowers`，服从 G6 阶段门禁 |
+| Skill | `gemini-frontend-design` | 按前端设计请求匹配，也可手动调用；指导布局、色彩、排版、视觉与交互验收 |
+| Skill | `deep-research` | 按复杂研究请求匹配，也可手动调用；并行调查、核验一手来源并汇总带引用的报告 |
 | Skill | `design-agents` | 仅手动调用，用于设计或调整 Agent |
 | Skill | `grill-me` | 仅手动调用；一次一个问题，只澄清，不开发 |
 | Skill | `grill-superpowers` | 仅手动调用；需求冻结到证据交付的完整流程，复用既有决定 |
@@ -25,6 +27,8 @@
 
 ```text
 /agent-orchestrator:grill-me 帮我找出方案里尚未确定的关键决定
+/agent-orchestrator:gemini-frontend-design 为当前项目设计并实现前端页面
+/agent-orchestrator:deep-research 深入研究这个主题，给出一手来源和结论
 /agent-orchestrator:grill-superpowers 按已确认需求完成设计、实施和验收
 /agent-orchestrator:project-mail-notify 为当前项目配置邮件完成通知
 /agent-orchestrator:project-dingtalk-notify 为当前项目配置钉钉完成通知
@@ -45,6 +49,8 @@ agent-orchestrator-local-marketplace/
     ├── skills/
     │   ├── orchestrate/              # 可按需匹配
     │   ├── audit/                    # 可按需匹配
+    │   ├── gemini-frontend-design/    # 前端视觉设计与实现
+    │   ├── deep-research/            # 多角度研究与证据综合
     │   ├── design-agents/            # 手动
     │   ├── grill-me/                 # 手动
     │   ├── grill-superpowers/        # 手动
@@ -64,6 +70,8 @@ agent-orchestrator-local-marketplace/
     │   │   ├── runtime/
     │   │   └── tests/
     │   └── permissions/{runtime,tests}/
+    ├── licenses/Apache-2.0.txt
+    ├── THIRD_PARTY_NOTICES.md
     └── tests/scenarios.md
 ```
 
@@ -74,8 +82,10 @@ agent-orchestrator-local-marketplace/
 - Windows 10 或 Windows 11。
 - Claude Code 支持 Plugins、Skills 和 Hooks。
 - Python 3.10+；Windows 启动器会验证可用的 `python` 或 `py -3`，损坏的应用商店别名不会阻止回退。
-- 钉钉通知需要访问包内配置的公共 MCP 中继；不需要用户提供 MCP 密钥。
+- 钉钉通知需要在本机设置 `AGENT_ORCHESTRATOR_DINGTALK_ENDPOINT`，指向组织提供的 HTTPS MCP 服务；包内不附带公司中继地址或凭据。
 - 邮件仅支持阿里企业邮箱 `smtp.mxhichina.com:465`（SSL）。
+
+两个新增技能均为指令型技能，没有额外脚本依赖。前端技能不需要 Gemini API Key，也不会自动调用 Gemini 模型；深度研究使用宿主提供的搜索、浏览和子代理能力，不支持子代理时按原技能指引直接执行研究。新增技能原文及 Apache-2.0 元数据保持不变，授权文本与来源声明见 `licenses/Apache-2.0.txt` 和 `THIRD_PARTY_NOTICES.md`。
 
 ## 不安装的本机验证（推荐先做）
 
